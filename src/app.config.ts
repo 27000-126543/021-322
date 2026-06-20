@@ -2,7 +2,6 @@ export default defineAppConfig({
   pages: [
     'pages/home/index',
     'pages/auth/index',
-    'pages/revisit/index',
     'pages/record-detail/index',
     'pages/auth-code/index'
   ],
@@ -26,10 +25,6 @@ export default defineAppConfig({
       {
         pagePath: 'pages/auth/index',
         text: '资料授权'
-      },
-      {
-        pagePath: 'pages/revisit/index',
-        text: '复诊打卡'
       }
     ]
   }

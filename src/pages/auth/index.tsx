@@ -4,7 +4,7 @@ import Taro from '@tarojs/taro'
 import classnames from 'classnames'
 import RecordCard from '@/components/RecordCard'
 import { mockDentalRecords, mockAuthCodes } from '@/data/mockData'
-import { formatDate, generateAuthCode, addDays, getCurrentDateTime } from '@/utils/date'
+import { formatDate, generateAuthCode, addDays, getCurrentDateTime, getCurrentDate } from '@/utils/date'
 import type { DentalRecord, AuthCode, AuthConfig } from '@/types/dental'
 import styles from './index.module.scss'
 
@@ -13,7 +13,10 @@ const AuthPage: React.FC = () => {
   const [records, setRecords] = useState<DentalRecord[]>([])
   const [historyList, setHistoryList] = useState<AuthCode[]>([])
   const [showAuthModal, setShowAuthModal] = useState(false)
+  const [showAuthCodeModal, setShowAuthCodeModal] = useState(false)
   const [selectedRecord, setSelectedRecord] = useState<DentalRecord | null>(null)
+  const [currentAuthCode, setCurrentAuthCode] = useState<AuthCode | null>(null)
+  const [isHistory, setIsHistory] = useState(false)
   const [authConfig, setAuthConfig] = useState<AuthConfig>({
     recordId: '',
     recordDate: '',
@@ -35,7 +38,7 @@ const AuthPage: React.FC = () => {
   }
 
   const handleGenerateAuth = (record: DentalRecord) => {
-    console.log('[AuthPage] 生成授权，记录ID:', record.id)
+    console.log('[AuthPage] 生成授权，记录ID:', record.id, '记录日期:', record.date)
     setSelectedRecord(record)
     setAuthConfig({
       recordId: record.id,
@@ -72,6 +75,7 @@ const AuthPage: React.FC = () => {
     console.log('[AuthPage] 生成授权码，配置:', authConfig)
 
     setTimeout(() => {
+      const currentDate = getCurrentDate()
       const newAuthCode: AuthCode = {
         id: `A${Date.now()}`,
         recordId: authConfig.recordId,
@@ -80,7 +84,7 @@ const AuthPage: React.FC = () => {
         includeImages: authConfig.includeImages,
         includePrescription: authConfig.includePrescription,
         code: generateAuthCode(),
-        expireAt: `${addDays(authConfig.recordDate, authConfig.duration)} 23:59`,
+        expireAt: `${addDays(currentDate, authConfig.duration)} 23:59`,
         createdAt: getCurrentDateTime(),
         viewCount: 0
       }
@@ -88,19 +92,32 @@ const AuthPage: React.FC = () => {
       setHistoryList(prev => [newAuthCode, ...prev])
       setIsGenerating(false)
       setShowAuthModal(false)
+      setCurrentAuthCode(newAuthCode)
+      setSelectedRecord(selectedRecord)
+      setIsHistory(false)
+      setShowAuthCodeModal(true)
 
-      console.log('[AuthPage] 授权码生成成功:', newAuthCode.code)
-      
-      Taro.navigateTo({
-        url: `/pages/auth-code/index?code=${newAuthCode.code}&recordId=${newAuthCode.recordId}&expireAt=${encodeURIComponent(newAuthCode.expireAt)}&includeRecords=${newAuthCode.includeRecords}&includeImages=${newAuthCode.includeImages}&includePrescription=${newAuthCode.includePrescription}`
-      })
+      console.log('[AuthPage] 授权码生成成功:', newAuthCode.code, '就诊日期:', newAuthCode.recordDate, '有效期至:', newAuthCode.expireAt)
     }, 1500)
   }
 
   const handleViewAuthCode = (auth: AuthCode) => {
-    console.log('[AuthPage] 查看授权码:', auth.code)
-    Taro.navigateTo({
-      url: `/pages/auth-code/index?code=${auth.code}&recordId=${auth.recordId}&expireAt=${encodeURIComponent(auth.expireAt)}&includeRecords=${auth.includeRecords}&includeImages=${auth.includeImages}&includePrescription=${auth.includePrescription}&viewCount=${auth.viewCount}&isHistory=true`
+    console.log('[AuthPage] 查看授权码:', auth.code, '就诊日期:', auth.recordDate)
+    const record = records.find(r => r.id === auth.recordId)
+    setCurrentAuthCode(auth)
+    setSelectedRecord(record || null)
+    setIsHistory(true)
+    setShowAuthCodeModal(true)
+  }
+
+  const handleCopyCode = () => {
+    if (!currentAuthCode) return
+    Taro.setClipboardData({
+      data: currentAuthCode.code,
+      success: () => {
+        Taro.showToast({ title: '已复制授权码', icon: 'success' })
+        console.log('[AuthPage] 复制授权码:', currentAuthCode.code)
+      }
     })
   }
 
@@ -277,6 +294,75 @@ const AuthPage: React.FC = () => {
                 onClick={handleConfirmAuth}
               >
                 生成授权码
+              </Button>
+            </View>
+          </View>
+        </View>
+      )}
+
+      {/* 授权码结果弹窗 */}
+      {showAuthCodeModal && currentAuthCode && (
+        <View className={styles.authModal} onClick={() => setShowAuthCodeModal(false)}>
+          <View className={styles.authModalContent} onClick={(e) => e.stopPropagation()}>
+            <View className={styles.modalHeader}>
+              <Text className={styles.modalTitle}>{isHistory ? '查看授权码' : '授权码生成成功'}</Text>
+              <Text className={styles.modalClose} onClick={() => setShowAuthCodeModal(false)}>✕</Text>
+            </View>
+
+            <View className={styles.successIcon}>
+              <Text className={styles.successIconText}>🔐</Text>
+            </View>
+
+            <Text className={styles.authCodeTitle}>您的限时查看码</Text>
+            <View className={styles.authCodeDisplay}>
+              {currentAuthCode.code.split('').map((char, index) => (
+                <Text key={index} className={styles.authCodeChar}>{char}</Text>
+              ))}
+            </View>
+
+            <View className={styles.authCodeInfo}>
+              <View className={styles.authInfoRow}>
+                <Text className={styles.authInfoLabel}>就诊日期</Text>
+                <Text className={styles.authInfoValue}>{formatDate(currentAuthCode.recordDate)}</Text>
+              </View>
+              <View className={styles.authInfoRow}>
+                <Text className={styles.authInfoLabel}>授权内容</Text>
+                <View className={styles.authInfoTags}>
+                  {currentAuthCode.includeRecords && <Text className={styles.authInfoTag}>病历</Text>}
+                  {currentAuthCode.includeImages && <Text className={styles.authInfoTag}>影像</Text>}
+                  {currentAuthCode.includePrescription && <Text className={styles.authInfoTag}>处方</Text>}
+                </View>
+              </View>
+              <View className={styles.authInfoRow}>
+                <Text className={styles.authInfoLabel}>有效期至</Text>
+                <Text className={styles.authInfoValue}>{currentAuthCode.expireAt}</Text>
+              </View>
+              {!isHistory && (
+                <View className={styles.authInfoRow}>
+                  <Text className={styles.authInfoLabel}>生成时间</Text>
+                  <Text className={styles.authInfoValue}>{currentAuthCode.createdAt}</Text>
+                </View>
+              )}
+              {isHistory && (
+                <View className={styles.authInfoRow}>
+                  <Text className={styles.authInfoLabel}>已查看</Text>
+                  <Text className={styles.authInfoValue}>{currentAuthCode.viewCount} 次</Text>
+                </View>
+              )}
+            </View>
+
+            <View className={styles.securityTip}>
+              <Text className={styles.securityTipText}>
+                🔒 隐私安全提示：授权码仅在有效期内可查看，过期自动失效。请勿将授权码分享给无关人员。
+              </Text>
+            </View>
+
+            <View className={styles.modalActions}>
+              <Button className={styles.cancelBtn} onClick={handleCopyCode}>
+                复制授权码
+              </Button>
+              <Button className={styles.confirmBtn} onClick={() => setShowAuthCodeModal(false)}>
+                完成
               </Button>
             </View>
           </View>

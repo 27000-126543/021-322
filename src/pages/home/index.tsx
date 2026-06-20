@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { View, Text, Button, Input, ScrollView } from '@tarojs/components'
 import Taro from '@tarojs/taro'
+import classnames from 'classnames'
 import RecordCard from '@/components/RecordCard'
+import ReminderCard from '@/components/ReminderCard'
+import FeedbackForm from '@/components/FeedbackForm'
 import { mockUserInfo, mockDentalRecords, mockRevisitReminders } from '@/data/mockData'
-import { formatDate, formatDateShort, getDaysUntil } from '@/utils/date'
-import type { UserInfo, DentalRecord, RevisitReminder } from '@/types/dental'
+import { formatDate, formatDateShort, getDaysUntil, getCurrentDateTime } from '@/utils/date'
+import type { UserInfo, DentalRecord, RevisitReminder, RevisitFeedback } from '@/types/dental'
 import styles from './index.module.scss'
 
 const HomePage: React.FC = () => {
@@ -12,11 +15,17 @@ const HomePage: React.FC = () => {
   const [showLogin, setShowLogin] = useState(true)
   const [userInfo, setUserInfo] = useState<UserInfo | null>(null)
   const [records, setRecords] = useState<DentalRecord[]>([])
-  const [nextReminder, setNextReminder] = useState<RevisitReminder | null>(null)
+  const [reminders, setReminders] = useState<RevisitReminder[]>([])
+  const [activeRevisitTab, setActiveRevisitTab] = useState<'upcoming' | 'completed'>('upcoming')
+  const [showFeedbackForm, setShowFeedbackForm] = useState(false)
+  const [showFeedbackDetail, setShowFeedbackDetail] = useState(false)
+  const [selectedReminder, setSelectedReminder] = useState<RevisitReminder | null>(null)
   const [phone, setPhone] = useState('')
   const [code, setCode] = useState('')
   const [countdown, setCountdown] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
+
+  const revisitRef = useRef<any>(null)
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -36,9 +45,8 @@ const HomePage: React.FC = () => {
   const loadData = () => {
     console.log('[HomePage] 加载数据...')
     setUserInfo(mockUserInfo)
-    setRecords(mockDentalRecords.slice(0, 5))
-    const upcoming = mockRevisitReminders.find(r => !r.isCompleted)
-    setNextReminder(upcoming || null)
+    setRecords(mockDentalRecords)
+    setReminders(mockRevisitReminders)
   }
 
   const handleSendCode = () => {
@@ -85,9 +93,51 @@ const HomePage: React.FC = () => {
     Taro.switchTab({ url: '/pages/auth/index' })
   }
 
-  const handleGoToRevisit = () => {
-    console.log('[HomePage] 跳转到复诊打卡')
-    Taro.switchTab({ url: '/pages/revisit/index' })
+  const handleScrollToRevisit = () => {
+    console.log('[HomePage] 滚动到复诊打卡区域')
+    if (revisitRef.current) {
+      revisitRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
+  const handleCheckIn = (reminder: RevisitReminder) => {
+    console.log('[HomePage] 确认到院，提醒ID:', reminder.id)
+    setSelectedReminder(reminder)
+    setShowFeedbackForm(true)
+  }
+
+  const handleViewFeedback = (reminder: RevisitReminder) => {
+    console.log('[HomePage] 查看反馈，提醒ID:', reminder.id)
+    setSelectedReminder(reminder)
+    setShowFeedbackDetail(true)
+  }
+
+  const handleSubmitFeedback = (feedback: RevisitFeedback) => {
+    if (!selectedReminder) return
+
+    console.log('[HomePage] 提交反馈:', feedback)
+    
+    const newFeedback: RevisitFeedback = {
+      ...feedback,
+      submittedAt: getCurrentDateTime()
+    }
+
+    setReminders(prev => prev.map(r => 
+      r.id === selectedReminder.id 
+        ? { ...r, isCompleted: true, feedback: newFeedback }
+        : r
+    ))
+
+    setShowFeedbackForm(false)
+    setSelectedReminder(null)
+    
+    Taro.showToast({ title: '打卡成功', icon: 'success' })
+    console.log('[HomePage] 复诊打卡完成')
+  }
+
+  const handleCancelFeedback = () => {
+    setShowFeedbackForm(false)
+    setSelectedReminder(null)
   }
 
   const handleRefresh = () => {
@@ -97,6 +147,35 @@ const HomePage: React.FC = () => {
       Taro.stopPullDownRefresh()
     }, 1000)
   }
+
+  const getBleedingText = (bleeding: string) => {
+    const map: Record<string, string> = {
+      none: '无出血',
+      light: '少量出血',
+      medium: '中度出血',
+      heavy: '大量出血'
+    }
+    return map[bleeding] || bleeding
+  }
+
+  const getBraceFitText = (fit: string) => {
+    const map: Record<string, string> = {
+      good: '合适',
+      normal: '正常',
+      tight: '偏紧',
+      loose: '偏松'
+    }
+    return map[fit] || fit
+  }
+
+  const getPainText = (level: number) => {
+    const texts = ['', '无痛', '轻微', '中度', '较重', '剧烈']
+    return texts[level] || ''
+  }
+
+  const upcomingList = reminders.filter(r => !r.isCompleted)
+  const completedList = reminders.filter(r => r.isCompleted)
+  const displayReminders = activeRevisitTab === 'upcoming' ? upcomingList : completedList
 
   if (!isLoggedIn && showLogin) {
     return (
@@ -183,9 +262,9 @@ const HomePage: React.FC = () => {
           </View>
           <View className={styles.statCard}>
             <Text className={styles.statValue}>
-              {userInfo?.nextVisit ? formatDateShort(userInfo.nextVisit) : '--'}
+              {upcomingList.length}
             </Text>
-            <Text className={styles.statLabel}>下次复诊</Text>
+            <Text className={styles.statLabel}>待复诊</Text>
           </View>
         </View>
       </View>
@@ -200,7 +279,7 @@ const HomePage: React.FC = () => {
               <Text className={styles.actionDesc}>生成限时查看码</Text>
             </View>
           </View>
-          <View className={styles.actionCard} onClick={handleGoToRevisit}>
+          <View className={styles.actionCard} onClick={handleScrollToRevisit}>
             <Text className={styles.actionIcon}>📅</Text>
             <View className={styles.actionText}>
               <Text className={styles.actionTitle}>复诊打卡</Text>
@@ -210,41 +289,10 @@ const HomePage: React.FC = () => {
         </View>
       </View>
 
-      {/* 复诊提醒 */}
-      {nextReminder && (
-        <View className={styles.reminderSection}>
-          <View className={styles.sectionHeader}>
-            <Text className={styles.sectionTitle}>近期复诊提醒</Text>
-            <Text className={styles.sectionMore} onClick={handleGoToRevisit}>查看全部</Text>
-          </View>
-          <View className={styles.reminderCard}>
-            <View className={styles.reminderHeader}>
-              <View className={styles.reminderType}>
-                <Text className={styles.reminderIcon}>
-                  {nextReminder.type === 'cleaning' ? '🦷' : 
-                   nextReminder.type === 'orthodontics' ? '😁' : 
-                   nextReminder.type === 'implant' ? '🔩' : '📋'}
-                </Text>
-                <Text className={styles.reminderName}>{nextReminder.typeName}</Text>
-              </View>
-              <Text className={styles.reminderDays}>
-                {getDaysUntil(nextReminder.date) > 0 
-                  ? `还有 ${getDaysUntil(nextReminder.date)} 天`
-                  : getDaysUntil(nextReminder.date) === 0
-                    ? '今天'
-                    : `已过期 ${-getDaysUntil(nextReminder.date)} 天`}
-              </Text>
-            </View>
-            <Text className={styles.reminderDate}>{formatDate(nextReminder.date)}</Text>
-            <Text className={styles.reminderDoctor}>{nextReminder.doctorName} · {nextReminder.hospital}</Text>
-          </View>
-        </View>
-      )}
-
       {/* 就诊记录列表 */}
       <View className={styles.recordsSection}>
         <View className={styles.sectionHeader}>
-          <Text className={styles.sectionTitle}>最近就诊记录</Text>
+          <Text className={styles.sectionTitle}>就诊记录 ({records.length})</Text>
         </View>
         <View className={styles.recordsList}>
           {records.map((record) => (
@@ -256,6 +304,146 @@ const HomePage: React.FC = () => {
           ))}
         </View>
       </View>
+
+      {/* 复诊打卡区域 */}
+      <View className={styles.revisitSection} ref={revisitRef} id="revisitSection">
+        <View className={styles.sectionHeader}>
+          <Text className={styles.sectionTitle}>复诊打卡</Text>
+        </View>
+
+        {/* 统计卡片 */}
+        <View className={styles.statsRow}>
+          <View className={styles.statCardLight}>
+            <Text className={styles.statValueDark}>{upcomingList.length}</Text>
+            <Text className={styles.statLabelDark}>待复诊</Text>
+          </View>
+          <View className={styles.statCardLight}>
+            <Text className={styles.statValueDark}>{completedList.length}</Text>
+            <Text className={styles.statLabelDark}>已完成</Text>
+          </View>
+        </View>
+
+        {/* Tab切换 */}
+        <View className={styles.tabs}>
+          <View
+            className={classnames(styles.tabItem, activeRevisitTab === 'upcoming' && styles.active)}
+            onClick={() => setActiveRevisitTab('upcoming')}
+          >
+            待复诊 ({upcomingList.length})
+          </View>
+          <View
+            className={classnames(styles.tabItem, activeRevisitTab === 'completed' && styles.active)}
+            onClick={() => setActiveRevisitTab('completed')}
+          >
+            已完成 ({completedList.length})
+          </View>
+        </View>
+
+        {/* 列表内容 */}
+        {displayReminders.length > 0 ? (
+          <View>
+            {displayReminders.map((reminder) => (
+              <ReminderCard
+                key={reminder.id}
+                reminder={reminder}
+                onCheckIn={() => handleCheckIn(reminder)}
+                onViewFeedback={() => handleViewFeedback(reminder)}
+              />
+            ))}
+          </View>
+        ) : (
+          <View className={styles.emptyState}>
+            <Text className={styles.emptyIcon}>
+              {activeRevisitTab === 'upcoming' ? '✅' : '📋'}
+            </Text>
+            <Text className={styles.emptyText}>
+              {activeRevisitTab === 'upcoming' ? '暂无待复诊项目' : '暂无已完成记录'}
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {/* 底部占位 */}
+      <View className={styles.bottomPlaceholder} />
+
+      {/* 反馈表单弹窗 */}
+      {showFeedbackForm && selectedReminder && (
+        <FeedbackForm
+          showBraceFit={selectedReminder.type === 'orthodontics'}
+          onSubmit={handleSubmitFeedback}
+          onCancel={handleCancelFeedback}
+        />
+      )}
+
+      {/* 反馈详情弹窗 */}
+      {showFeedbackDetail && selectedReminder && selectedReminder.feedback && (
+        <View className={styles.feedbackModal} onClick={() => setShowFeedbackDetail(false)}>
+          <View className={styles.feedbackModalContent} onClick={(e) => e.stopPropagation()}>
+            <View className={styles.modalHeader}>
+              <Text className={styles.modalTitle}>反馈详情</Text>
+              <Text className={styles.modalClose} onClick={() => setShowFeedbackDetail(false)}>✕</Text>
+            </View>
+
+            <View className={styles.feedbackInfo}>
+              <Text className={styles.feedbackType}>{selectedReminder.typeName}</Text>
+              <Text className={styles.feedbackDate}>{formatDate(selectedReminder.date)}</Text>
+            </View>
+
+            <Text className={styles.sectionTitle}>反馈内容</Text>
+            
+            <View className={styles.feedbackItem}>
+              <Text className={styles.feedbackLabel}>疼痛程度</Text>
+              <View className={styles.painIndicator}>
+                <View className={styles.painDots}>
+                  {[1, 2, 3, 4, 5].map((level) => (
+                    <Text
+                      key={level}
+                      className={classnames(
+                        styles.painDot,
+                        level <= selectedReminder.feedback!.painLevel && styles.painDotActive
+                      )}
+                    />
+                  ))}
+                </View>
+                <Text className={styles.painText}>
+                  {getPainText(selectedReminder.feedback!.painLevel)}
+                </Text>
+              </View>
+            </View>
+
+            <View className={styles.feedbackItem}>
+              <Text className={styles.feedbackLabel}>出血情况</Text>
+              <Text className={styles.feedbackValue}>
+                {getBleedingText(selectedReminder.feedback!.bleeding)}
+              </Text>
+            </View>
+
+            {selectedReminder.feedback!.braceFit && (
+              <View className={styles.feedbackItem}>
+                <Text className={styles.feedbackLabel}>牙套佩戴</Text>
+                <Text className={styles.feedbackValue}>
+                  {getBraceFitText(selectedReminder.feedback!.braceFit)}
+                </Text>
+              </View>
+            )}
+
+            {selectedReminder.feedback!.note && (
+              <View className={styles.feedbackNote}>
+                <Text className={styles.noteLabel}>其他说明</Text>
+                <Text className={styles.noteText}>{selectedReminder.feedback!.note}</Text>
+              </View>
+            )}
+
+            <Text className={styles.feedbackTime}>
+              提交时间：{selectedReminder.feedback!.submittedAt}
+            </Text>
+
+            <Button className={styles.closeBtn} onClick={() => setShowFeedbackDetail(false)}>
+              关闭
+            </Button>
+          </View>
+        </View>
+      )}
     </ScrollView>
   )
 }

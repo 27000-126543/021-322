@@ -77,6 +77,28 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+.statCardLight {
+  flex: 1;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  text-align: center;
+  box-shadow: $shadow-card;
+}
+
+.statValueDark {
+  display: block;
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  margin-bottom: 4rpx;
+}
+
+.statLabelDark {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
 /* 快捷功能入口 */
 .quickActions {
   padding: 0 $page-padding;
@@ -126,12 +148,7 @@
   color: $color-text-tertiary;
 }
 
-/* 复诊提醒 */
-.reminderSection {
-  padding: 0 $page-padding;
-  margin-bottom: $spacing-lg;
-}
-
+/* 通用区块样式 */
 .sectionHeader {
   display: flex;
   align-items: center;
@@ -150,65 +167,69 @@
   color: $color-text-tertiary;
 }
 
-.reminderCard {
-  background: $color-bg-card;
-  border-radius: $radius-lg;
-  padding: $spacing-lg;
-  box-shadow: $shadow-card;
-  border-left: 8rpx solid $color-accent;
-}
-
-.reminderHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: $spacing-sm;
-}
-
-.reminderType {
-  display: flex;
-  align-items: center;
-  gap: $spacing-sm;
-}
-
-.reminderIcon {
-  font-size: 32rpx;
-}
-
-.reminderName {
-  font-size: $font-size-md;
-  font-weight: $font-weight-medium;
-  color: $color-text-primary;
-}
-
-.reminderDays {
-  padding: 4rpx 12rpx;
-  background: $color-tag-orange;
-  border-radius: $radius-sm;
-  font-size: $font-size-xs;
-  color: $color-accent;
-  font-weight: $font-weight-medium;
-}
-
-.reminderDate {
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-  margin-bottom: $spacing-md;
-}
-
-.reminderDoctor {
-  font-size: $font-size-sm;
-  color: $color-text-tertiary;
-}
-
 /* 就诊记录列表 */
 .recordsSection {
   padding: 0 $page-padding;
+  margin-bottom: $spacing-lg;
 }
 
 .recordsList {
   display: flex;
   flex-direction: column;
+  gap: $spacing-md;
+}
+
+/* 复诊打卡区域 */
+.revisitSection {
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-lg;
+}
+
+.tabs {
+  display: flex;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: $spacing-xs;
+  margin-bottom: $spacing-md;
+}
+
+.tabItem {
+  flex: 1;
+  padding: $spacing-sm 0;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-bg-card;
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+    box-shadow: $shadow-card;
+  }
+}
+
+.emptyState {
+  padding: $spacing-xxl 0;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: $spacing-md;
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+/* 底部占位 */
+.bottomPlaceholder {
+  height: 40rpx;
 }
 
 /* 登录弹窗 */
@@ -322,4 +343,168 @@
   color: $color-text-tertiary;
   margin-top: $spacing-md;
   line-height: $line-height-normal;
+}
+
+/* 反馈详情弹窗 */
+.feedbackModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+}
+
+.feedbackModalContent {
+  width: 100%;
+  max-width: 600rpx;
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  box-shadow: $shadow-popup;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.modalTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.modalClose {
+  font-size: 32rpx;
+  color: $color-text-tertiary;
+  padding: $spacing-xs;
+  line-height: 1;
+}
+
+.feedbackInfo {
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+}
+
+.feedbackType {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.feedbackDate {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.feedbackItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.feedbackLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.feedbackValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.painIndicator {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.painDots {
+  display: flex;
+  gap: 8rpx;
+}
+
+.painDot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: $radius-round;
+  background: $color-border;
+  transition: all $transition-base;
+
+  &.painDotActive {
+    background: $color-accent;
+  }
+}
+
+.painText {
+  font-size: $font-size-sm;
+  color: $color-accent;
+  font-weight: $font-weight-medium;
+  min-width: 80rpx;
+}
+
+.feedbackNote {
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.noteLabel {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.noteText {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+}
+
+.feedbackTime {
+  display: block;
+  text-align: center;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-lg;
+}
+
+.closeBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: $color-bg-hover;
+  border-radius: $radius-button;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  margin-top: $spacing-lg;
+
+  &:active {
+    opacity: 0.8;
+  }
 }

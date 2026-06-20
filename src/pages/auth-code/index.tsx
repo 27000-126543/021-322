@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { View, Text, Button } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { formatDate } from '@/utils/date'
+import { mockDentalRecords } from '@/data/mockData'
 import styles from './index.module.scss'
 
 interface AuthCodeParams {
@@ -77,6 +78,9 @@ const AuthCodePage: React.FC = () => {
   const viewCount = params.viewCount ? parseInt(params.viewCount) : 0
   const isHistory = params.isHistory === 'true'
 
+  const record = mockDentalRecords.find(r => r.id === params.recordId)
+  const recordDate = record ? record.date : ''
+
   const contentTags = []
   if (includeRecords) contentTags.push('病历记录')
   if (includeImages) contentTags.push('影像说明')
@@ -108,8 +112,8 @@ const AuthCodePage: React.FC = () => {
       <View className={styles.infoCard}>
         <Text className={styles.cardTitle}>授权详情</Text>
         <View className={styles.infoRow}>
-          <Text className={styles.infoLabel}>就诊记录</Text>
-          <Text className={styles.infoValue}>{formatDate(params.recordId.slice(1)) || '2026年06月10日'}</Text>
+          <Text className={styles.infoLabel}>就诊日期</Text>
+          <Text className={styles.infoValue}>{recordDate ? formatDate(recordDate) : '--'}</Text>
         </View>
         <View className={styles.infoRow}>
           <Text className={styles.infoLabel}>授权内容</Text>

@@ -1,0 +1,364 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0 $page-padding $spacing-xl;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.pageTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: $spacing-lg 0;
+}
+
+.tabs {
+  display: flex;
+  background: $color-bg-hover;
+  border-radius: $radius-button;
+  padding: 6rpx;
+  margin-bottom: $spacing-lg;
+}
+
+.tabItem {
+  flex: 1;
+  height: 72rpx;
+  border-radius: $radius-button;
+  @include flex-center;
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-bg-card;
+    color: $color-primary-dark;
+    font-weight: $font-weight-medium;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* 授权弹窗 */
+.authModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.authModalContent {
+  width: 100%;
+  background: $color-bg-card;
+  border-radius: $radius-xl $radius-xl 0 0;
+  padding: $spacing-xl $page-padding;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xl;
+}
+
+.modalTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.modalClose {
+  font-size: 32rpx;
+  color: $color-text-tertiary;
+  width: 56rpx;
+  height: 56rpx;
+  @include flex-center;
+}
+
+.recordInfo {
+  background: $color-tag-teal;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.recordDate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-primary-dark;
+  margin-bottom: $spacing-xs;
+}
+
+.recordDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.sectionTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+
+  &.checked {
+    background: $color-tag-teal;
+    border-color: $color-primary;
+  }
+}
+
+.checkboxLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.checkboxIcon {
+  font-size: 32rpx;
+}
+
+.checkboxText {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.checkboxLabel {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.checkboxDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.checkboxCheck {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: $radius-round;
+  border: 2rpx solid $color-border;
+  @include flex-center;
+  font-size: 24rpx;
+  color: transparent;
+
+  .checked & {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-text-white;
+  }
+}
+
+.durationRow {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+}
+
+.durationItem {
+  flex: 1;
+  height: 80rpx;
+  border-radius: $radius-md;
+  background: $color-bg-hover;
+  border: 2rpx solid transparent;
+  @include flex-center;
+  flex-direction: column;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-tag-teal;
+    border-color: $color-primary;
+  }
+}
+
+.durationDays {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+
+  .active & {
+    color: $color-primary-dark;
+  }
+}
+
+.durationLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.tipBox {
+  background: $color-tag-orange;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.tipText {
+  font-size: $font-size-sm;
+  color: $color-accent;
+  line-height: $line-height-normal;
+}
+
+.modalActions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.cancelBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: transparent;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-button;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.confirmBtn {
+  @include button-reset;
+  flex: 2;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+
+  &[disabled] {
+    opacity: 0.5;
+  }
+}
+
+/* 历史授权记录 */
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.historyCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.historyDate {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.historyStatus {
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+
+  &.active {
+    background: $color-tag-green;
+    color: $color-success;
+  }
+
+  &.expired {
+    background: $color-bg-hover;
+    color: $color-text-tertiary;
+  }
+}
+
+.historyContent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+}
+
+.historyTag {
+  padding: 4rpx 12rpx;
+  background: $color-tag-blue;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  color: $color-info;
+}
+
+.historyFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.historyCode {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  letter-spacing: 4rpx;
+}
+
+.historyViews {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.historyExpire {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+  margin-top: $spacing-xs;
+}
+
+.emptyState {
+  @include flex-center;
+  flex-direction: column;
+  padding: 120rpx 0;
+}
+
+.emptyIcon {
+  font-size: 80rpx;
+  margin-bottom: $spacing-md;
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

@@ -1,0 +1,261 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0 $page-padding $spacing-xl;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 顶部信息卡片 */
+.headerCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin: $spacing-lg 0;
+  color: $color-text-white;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.headerDate {
+  font-size: 36rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.headerTags {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.headerTag {
+  padding: 4rpx 12rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+}
+
+.headerDoctor {
+  font-size: $font-size-md;
+  opacity: 0.9;
+  margin-bottom: $spacing-xs;
+}
+
+.headerDept {
+  font-size: $font-size-sm;
+  opacity: 0.8;
+}
+
+/* 信息卡片 */
+.infoCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.cardIcon {
+  font-size: 32rpx;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.infoLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  flex: 1;
+  line-height: $line-height-normal;
+}
+
+/* 医嘱列表 */
+.adviceList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.adviceItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  background: $color-tag-teal;
+  border-radius: $radius-md;
+}
+
+.adviceIcon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+
+.adviceText {
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
+  line-height: $line-height-normal;
+  flex: 1;
+}
+
+/* 专业医嘱 */
+.medicalAdvice {
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+}
+
+.medicalAdviceLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.medicalAdviceText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+/* 图片预览 */
+.imagesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+
+.imageItem {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-hover;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 处方 */
+.prescriptionList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.prescriptionItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: $color-tag-blue;
+  border-radius: $radius-md;
+}
+
+.prescriptionIcon {
+  font-size: 32rpx;
+}
+
+.prescriptionText {
+  font-size: $font-size-sm;
+  color: $color-info;
+  flex: 1;
+}
+
+/* 费用 */
+.costRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.costLabel {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.costValue {
+  font-size: 40rpx;
+  font-weight: $font-weight-bold;
+  color: $color-accent;
+}
+
+/* 底部操作栏 */
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(env(safe-area-inset-bottom) + #{$spacing-md});
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: $spacing-md;
+}
+
+.authBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $color-tag-teal;
+  border-radius: $radius-button;
+  color: $color-primary-dark;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.backBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+/* 底部占位 */
+.bottomPlaceholder {
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}

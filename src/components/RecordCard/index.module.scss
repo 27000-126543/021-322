@@ -1,0 +1,152 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: translateY(-2rpx);
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+.header {
+  margin-bottom: $spacing-md;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.date {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.tags {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.tag {
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  line-height: 1.4;
+}
+
+.tagTeal {
+  background: $color-tag-teal;
+  color: $color-primary-dark;
+}
+
+.department {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.content {
+  padding: $spacing-md 0;
+  border-top: 1rpx solid $color-divider;
+  border-bottom: 1rpx solid $color-divider;
+  margin-bottom: $spacing-md;
+}
+
+.diagnosis {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.treatment {
+  display: flex;
+  align-items: flex-start;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex: 1;
+}
+
+.advice {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  background: $color-tag-teal;
+  padding: $spacing-sm;
+  border-radius: $radius-sm;
+}
+
+.adviceIcon {
+  font-size: $font-size-sm;
+  flex-shrink: 0;
+}
+
+.adviceText {
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
+  line-height: $line-height-normal;
+  flex: 1;
+  @include text-ellipsis;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.cost {
+  display: flex;
+  align-items: baseline;
+}
+
+.costLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.costValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-accent;
+}
+
+.authBtn {
+  @include button-reset;
+  height: $button-height-sm;
+  background: $color-tag-teal;
+  border-radius: $radius-button;
+  color: $color-primary-dark;
+  font-size: $font-size-sm;
+  padding: 0 $spacing-md;
+  min-width: 120rpx;
+
+  &:active {
+    opacity: 0.8;
+  }
+}

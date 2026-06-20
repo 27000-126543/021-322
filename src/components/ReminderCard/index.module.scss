@@ -1,0 +1,211 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+}
+
+.completed {
+  opacity: 0.8;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.icon {
+  font-size: 48rpx;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.typeName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.subInfo {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.right {
+  flex-shrink: 0;
+}
+
+.tag {
+  padding: 6rpx 16rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  line-height: 1.4;
+}
+
+.tagTeal {
+  background: $color-tag-teal;
+  color: $color-primary-dark;
+}
+
+.tagOrange {
+  background: $color-tag-orange;
+  color: $color-accent;
+}
+
+.tagBlue {
+  background: $color-tag-blue;
+  color: $color-info;
+}
+
+.tagGreen {
+  background: $color-tag-green;
+  color: $color-success;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-top: 1rpx solid $color-divider;
+  border-bottom: 1rpx solid $color-divider;
+  margin-bottom: $spacing-md;
+}
+
+.date {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.daysBadge {
+  padding: 6rpx 16rpx;
+  background: $color-tag-orange;
+  border-radius: $radius-sm;
+}
+
+.daysText {
+  font-size: $font-size-sm;
+  color: $color-accent;
+  font-weight: $font-weight-medium;
+}
+
+.daysTextToday {
+  font-size: $font-size-sm;
+  color: $color-error;
+  font-weight: $font-weight-semibold;
+}
+
+.daysTextOverdue {
+  font-size: $font-size-sm;
+  color: $color-error;
+  font-weight: $font-weight-medium;
+}
+
+.completedBadge {
+  padding: 6rpx 16rpx;
+  background: $color-tag-green;
+  border-radius: $radius-sm;
+}
+
+.completedText {
+  font-size: $font-size-sm;
+  color: $color-success;
+  font-weight: $font-weight-medium;
+}
+
+.feedbackPreview {
+  padding: $spacing-sm $spacing-md;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.feedbackRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.feedbackLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+}
+
+.painDots {
+  display: flex;
+  gap: 8rpx;
+}
+
+.painDot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: $radius-round;
+  background: $color-border;
+}
+
+.painDotActive {
+  background: $color-accent;
+}
+
+.feedbackNote {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.checkInBtn {
+  @include button-reset;
+  height: $button-height-sm;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  padding: 0 $spacing-lg;
+  min-width: 160rpx;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.viewBtn {
+  @include button-reset;
+  height: $button-height-sm;
+  background: transparent;
+  border: 2rpx solid $color-primary;
+  border-radius: $radius-button;
+  color: $color-primary;
+  font-size: $font-size-sm;
+  padding: 0 $spacing-lg;
+  min-width: 160rpx;
+
+  &:active {
+    opacity: 0.8;
+    background: $color-tag-teal;
+  }
+}

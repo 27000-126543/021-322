@@ -1,0 +1,216 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  padding: 0 $page-padding $spacing-xl;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 成功提示 */
+.successBanner {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin: $spacing-lg 0;
+  text-align: center;
+  color: $color-text-white;
+}
+
+.successIcon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: $spacing-md;
+}
+
+.successTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.successDesc {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+/* 授权码显示 */
+.codeCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  text-align: center;
+}
+
+.codeLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+.codeDisplay {
+  display: inline-flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.codeChar {
+  width: 80rpx;
+  height: 100rpx;
+  background: $color-tag-teal;
+  border-radius: $radius-md;
+  @include flex-center;
+  font-size: 40rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  letter-spacing: 0;
+}
+
+.codeTip {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+/* 授权信息 */
+.infoCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.cardTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: $spacing-sm 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.infoLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  text-align: right;
+}
+
+.contentTags {
+  display: flex;
+  gap: $spacing-xs;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tag {
+  padding: 4rpx 12rpx;
+  background: $color-tag-blue;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  color: $color-info;
+}
+
+.expireWarning {
+  background: $color-tag-orange;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.expireText {
+  font-size: $font-size-sm;
+  color: $color-accent;
+  line-height: $line-height-normal;
+}
+
+/* 安全提示 */
+.tipCard {
+  background: $color-tag-teal;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.tipTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-primary-dark;
+  margin-bottom: $spacing-sm;
+}
+
+.tipIcon {
+  font-size: 28rpx;
+}
+
+.tipContent {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+/* 操作按钮 */
+.actionRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+}
+
+.copyBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $color-tag-teal;
+  border-radius: $radius-button;
+  color: $color-primary-dark;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.shareBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+/* 查看次数 */
+.viewCount {
+  text-align: center;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-md;
+}
